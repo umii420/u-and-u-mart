@@ -262,6 +262,36 @@
 
     <!-- JAVASCRIPT -->
     <script src="script.js"></script>
+    <dialog class="cart-dialog" id="cartDialog" aria-labelledby="cartTitle">
+    <div class="cart-header">
+        <div>
+            <h2 id="cartTitle">My Shopping Cart</h2>
+            <p>Review your selected products</p>
+        </div>
+
+        <button class="cart-close" onclick="closeCart()" aria-label="Close cart">
+            &times;
+        </button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+        <!-- Cart products JavaScript se yahan aayengi -->
+    </div>
+
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Total Amount</span>
+            <strong id="cartTotal">Rs. 0</strong>
+        </div>
+
+        <button class="checkout-btn" onclick="checkoutDemo()">
+            Continue to Checkout
+            <span>→</span>
+        </button>
+
+        <p class="demo-note">Demo only — no real payment will be processed.</p>
+    </div>
+    </dialog>
 
 </body>
 </html>
