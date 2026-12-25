@@ -355,34 +355,102 @@ function updateCartCount() {
 ========================================= */
 
 function showCart() {
+    const dialog = document.getElementById("cartDialog");
+
+    renderCart();
+
+    if (dialog && !dialog.open) {
+        dialog.showModal();
+    }
+}
+
+function closeCart() {
+    const dialog = document.getElementById("cartDialog");
+
+    if (dialog && dialog.open) {
+        dialog.close();
+    }
+}
+
+function renderCart() {
+    const cartItems = document.getElementById("cartItems");
+    const cartTotal = document.getElementById("cartTotal");
+
+    if (!cartItems || !cartTotal) return;
 
     if (cart.length === 0) {
+        cartItems.innerHTML = `
+            <div class="cart-empty">
+                <span>🛒</span>
+                <h3>Your cart is empty</h3>
+                <p>Add some products to get started.</p>
+            </div>
+        `;
 
-        alert("Your shopping cart is empty!");
-
+        cartTotal.textContent = "Rs. 0";
         return;
     }
 
-    const cartDetails = cart.map(item => {
+    let total = 0;
 
-        return `${item.name} x ${item.quantity} = Rs. ${
-            item.price * item.quantity
-        }`;
+    cartItems.innerHTML = cart.map((item, index) => {
+        const subtotal = item.price * item.quantity;
+        total += subtotal;
 
-    }).join("\n");
+        return `
+            <div class="cart-item">
+                <img src="${item.image}" alt="${item.name}">
 
-    const total = cart.reduce(
-        (sum, item) =>
-            sum + item.price * item.quantity,
-        0
-    );
+                <div class="cart-item-info">
+                    <h4>${item.name}</h4>
+                    <p>Rs. ${item.price} × ${item.quantity}</p>
+                    <strong>Rs. ${subtotal}</strong>
+                </div>
 
-    alert(
-        "YOUR SHOPPING CART\n\n" +
-        cartDetails +
-        "\n\nTotal: Rs. " + total
-    );
+                <div class="cart-controls">
+                    <button onclick="changeQuantity(${index}, -1)">−</button>
+                    <span>${item.quantity}</span>
+                    <button onclick="changeQuantity(${index}, 1)">+</button>
+                    <button onclick="removeCartItem(${index})">Remove</button>
+                </div>
+            </div>
+        `;
+    }).join("");
 
+    cartTotal.textContent = "Rs. " + total.toLocaleString("en-PK");
+}
+
+function changeQuantity(index, amount) {
+    if (!cart[index]) return;
+
+    cart[index].quantity += amount;
+
+    if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    updateCartCount();
+    renderCart();
+}
+
+function removeCartItem(index) {
+    if (!cart[index]) return;
+
+    cart.splice(index, 1);
+
+    updateCartCount();
+    renderCart();
+}
+
+function checkoutDemo() {
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    alert("Checkout demo is ready! Real orders are not enabled yet.");
+
+    closeCart();
 }
 
 
