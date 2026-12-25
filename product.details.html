@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Details | U & U Mart</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="product-details.css">
+</head>
+
+<body>
+
+    <header class="details-header">
+        <a href="index.html" class="back-button">←</a>
+
+        <a href="index.html" class="brand">
+            <span class="brand-icon">U</span>
+            <span>U & U <strong>Mart</strong></span>
+        </a>
+
+        <a href="index.html#products" class="home-link">Home</a>
+    </header>
+
+    <main class="details-container">
+
+        <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <span>Product Details</span>
+        </div>
+
+        <section class="product-details">
+
+            <div class="product-image-box">
+                <span class="product-label">Featured Product</span>
+
+                <img
+                    id="detailImage"
+                    src="https://placehold.co/600x600/f0f5f0/087443?text=U%26U+Mart"
+                    alt="Product image"
+                >
+            </div>
+
+            <div class="product-information">
+
+                <span class="product-category" id="detailCategory">
+                    General Merchandise
+                </span>
+
+                <h1 id="detailName">Product Name</h1>
+
+                <div class="product-price" id="detailPrice">
+                    Rs. 0
+                </div>
+
+                <div class="availability">
+                    <span class="status-dot"></span>
+                    Available in demo
+                </div>
+
+                <p class="product-description" id="detailDescription">
+                    Product description will appear here.
+                </p>
+
+                <div class="quantity-section">
+                    <label for="detailQuantity">Quantity</label>
+
+                    <div class="quantity-control">
+                        <button type="button" onclick="changeDetailQuantity(-1)">−</button>
+
+                        <span id="detailQuantity">1</span>
+
+                        <button type="button" onclick="changeDetailQuantity(1)">+</button>
+                    </div>
+                </div>
+
+                <button class="add-detail-cart" onclick="addDetailToCart()">
+                    Add to Cart
+                    <span>→</span>
+                </button>
+
+                <div class="product-features">
+                    <div>✓ Quality Products</div>
+                    <div>✓ Easy Shopping</div>
+                    <div>✓ U & U Mart Demo</div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="details-footer">
+        <p>© 2026 U & U Mart. Demo Project.</p>
+    </footer>
+
+    <script src="product-details.js"></script>
+
+</body>
+</html>
