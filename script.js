@@ -354,8 +354,11 @@ function updateCartCount() {
    11. SHOW CART
 ========================================= */
 
+
 function showCart() {
-    const dialog = document.getElementById("cartDialog");
+    window.location.href = "cart.html";
+}
+
 
     renderCart();
 
